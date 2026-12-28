@@ -1,0 +1,94 @@
+{
+  "name": "gopeed-extension-kuaishou",
+  "author": "your-name",
+  "title": "快手视频下载",
+  "description": "下载快手公开作品视频与作者主页的全部作品，支持自动或指定画质。",
+  "version": "1.2.0",
+  "homepage": "https://github.com/your-name/gopeed-extension-kuaishou",
+  "repository": {
+    "url": "https://github.com/your-name/gopeed-extension-kuaishou"
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": [
+          "https://v.kuaishou.com/*",
+          "https://*.kuaishou.com/*",
+          "https://*.chenzhongtech.com/*",
+          "https://*.gifshow.com/*"
+        ]
+      },
+      "entry": "index.js"
+    }
+  ],
+  "settings": [
+    {
+      "title": "默认画质",
+      "type": "string",
+      "name": "quality",
+      "options": [
+        {
+          "label": "自动",
+          "value": "auto"
+        },
+        {
+          "label": "2160P",
+          "value": "2160"
+        },
+        {
+          "label": "1440P",
+          "value": "1440"
+        },
+        {
+          "label": "1080P",
+          "value": "1080"
+        },
+        {
+          "label": "720P",
+          "value": "720"
+        },
+        {
+          "label": "540P",
+          "value": "540"
+        },
+        {
+          "label": "480P",
+          "value": "480"
+        },
+        {
+          "label": "360P",
+          "value": "360"
+        }
+      ],
+      "value": "auto",
+      "description": "自动从高到低检查播放地址。手动指定时只尝试所选档位。"
+    },
+    {
+      "title": "批量下载上限",
+      "type": "string",
+      "name": "batchLimit",
+      "options": [
+        {
+          "label": "10 个作品",
+          "value": "10"
+        },
+        {
+          "label": "20 个作品",
+          "value": "20"
+        },
+        {
+          "label": "50 个作品",
+          "value": "50"
+        },
+        {
+          "label": "100 个作品",
+          "value": "100"
+        }
+      ],
+      "value": "20",
+      "description": "粘贴作者主页链接批量下载时，最多解析多少个作品。"
+    }
+  ],
+  "icon": "icon.png"
+}
